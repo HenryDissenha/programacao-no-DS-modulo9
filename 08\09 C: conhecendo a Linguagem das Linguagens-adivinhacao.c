@@ -1,47 +1,72 @@
-#curso feito do dia 01 a 03 quase completo-adivinhacao.c
-
 #include <stdio.h>
+#include <string.h>
 
-int main() {
-    // imprime cabecalho do nosso jogo
-    printf("******************************************\n");
-    printf("* Bem-vindo ao nosso jogo de adivinhação *\n");
-    printf("******************************************\n");
+char palavrasecreta[20];
+char chutes[26];
+int tentativas = 0;
 
-    int numerosecreto = 42;
-    int chute;
-    int tentativas = 1;
+void abertura() {
+    printf("/****************/\n");
+    printf("/ Jogo de Forca */\n");
+    printf("/****************/\n\n");
+}
 
-    while(1) {
+void chuta() {
+    char chute;
+    printf("Qual letra? ");
+    scanf(" %c", &chute);
 
-        printf("Tentativa %d\n", tentativas);
-        printf("Qual é o seu número? ");
+    chutes[tentativas] = chute;
+}
 
-        scanf("%d", &chute);
-        printf("Seu chute foi: %d\n", chute);
-
-        if(chute < 0) {
-            printf("Você não pode chutar números negativos!\n");
-            continue;
-        }
-
-        int acertou = (chute == numerosecreto);
-        int maior = chute > numerosecreto;
-
-        if(acertou) {
-            printf("Parabéns! Você acertou!\n");
-            printf("Jogue de novo, você é um bom jogador!\n");
-
+int jachutou(char letra) {
+    int achou = 0;
+    for(int j = 0; j < tentativas; j++) {
+        if(chutes[j] == letra) {
+            achou = 1;
             break;
-        } else if(maior) {
-            printf("Seu chute foi maior que o número secreto\n");
-        } else {
-            printf("Seu chute foi menor que o número secreto\n");
         }
-
-        tentativas++;
     }
 
-    printf("Fim de jogo!\n");
-    printf("Você acertou em %d tentativas!\n", tentativas);
+    return achou;
+}
+
+void desenhaforca() {
+
+    printf("Você já deu %d chutes\n", tentativas);
+
+    for(int i = 0; i < strlen(palavrasecreta); i++) {
+
+        if(jachutou(palavrasecreta[i])) {
+            printf("%c ", palavrasecreta[i]);
+        } else {
+            printf("_ ");
+        }
+
+    }
+    printf("\n");
+
+}
+
+void escolhepalavra() {
+    sprintf(palavrasecreta, "MELANCIA");
+}
+
+int main() {
+
+    int acertou = 0;
+    int enforcou = 0;
+
+    abertura();
+    escolhepalavra();
+
+    do {
+
+        desenhaforca();
+        chuta();
+
+        tentativas++;
+
+    } while (!acertou && !enforcou);
+
 }
